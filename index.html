@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrianovlogs muta a ValmaReaper | contracultural.pe</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;600;900&display=swap');
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --text-light: #e0e0e0;
+            --neon-green: #ccff00;
+            --neon-pink: #ff0055;
+            --neon-cyan: #00ffff;
+            --font-mono: 'Space Mono', monospace;
+            --font-sans: 'Work Sans', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            border: 8px solid var(--neon-green);
+            min-height: 100vh;
+        }
+
+        /* Nav & Header */
+        header {
+            border-bottom: 2px solid var(--neon-green);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            text-decoration: none;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .brand span {
+            background-color: var(--neon-green);
+            color: var(--bg-dark);
+            padding: 0 4px;
+        }
+
+        nav a {
+            font-family: var(--font-mono);
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: var(--neon-pink);
+            text-decoration: line-through;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        /* Article Typography */
+        h1.headline {
+            font-family: var(--font-mono);
+            font-size: 3.5rem;
+            line-height: 1;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            word-break: break-word;
+        }
+
+        .highlight-pink {
+            color: var(--neon-pink);
+        }
+
+        .meta {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--neon-cyan);
+            border-top: 1px solid var(--neon-cyan);
+            border-bottom: 1px solid var(--neon-cyan);
+            padding: 0.5rem 0;
+            margin-bottom: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+        }
+
+        /* Image Styling */
+        .glitch-wrapper {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .glitch-wrapper img {
+            width: 100%;
+            display: block;
+            border: 2px solid var(--neon-pink);
+            filter: grayscale(100%) contrast(120%);
+            transition: filter 0.3s ease;
+        }
+
+        .glitch-wrapper img:hover {
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .glitch-wrapper::after {
+            content: "ARCHIVO // 2019";
+            position: absolute;
+            bottom: -15px;
+            right: 15px;
+            background: var(--neon-pink);
+            color: var(--bg-dark);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            font-weight: bold;
+        }
+
+        /* Content */
+        .content p {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+            color: #cccccc;
+        }
+
+        .content h2 {
+            font-family: var(--font-mono);
+            font-size: 1.8rem;
+            color: var(--neon-green);
+            margin: 3rem 0 1.5rem 0;
+            text-transform: uppercase;
+        }
+
+        .pullquote {
+            font-family: var(--font-mono);
+            font-size: 1.4rem;
+            color: var(--neon-cyan);
+            border-left: 4px solid var(--neon-cyan);
+            padding-left: 1.5rem;
+            margin: 3rem 0;
+            line-height: 1.4;
+        }
+
+        /* Data Box */
+        .data-box {
+            border: 1px dashed var(--text-light);
+            padding: 2rem;
+            margin-top: 4rem;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.02),
+                rgba(255, 255, 255, 0.02) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+        }
+
+        .data-box h3 {
+            font-family: var(--font-mono);
+            color: var(--neon-pink);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .data-box ul {
+            list-style: none;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+
+        .data-box li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .data-box strong {
+            color: var(--neon-cyan);
+            font-size: 0.8rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 2px solid var(--neon-green);
+            padding: 2rem;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            h1.headline { font-size: 2.5rem; }
+            body { border-width: 4px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand">contra<span>cultural</span>.pe</a>
+        <nav>
+            <a href="#">Ruido</a>
+            <a href="#">Letras</a>
+            <a href="#">Pantallas</a>
+            <a href="#">Manifiesto</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="headline">Mutación en la red: De influencer a <span class="highlight-pink">ValmaReaper</span></h1>
+        
+        <div class="meta">
+            <span>Redacción: Colectivo CC</span>
+            <span>Subido: Octubre 2019</span>
+            <span>Tag: Subculturas Digitales</span>
+        </div>
+
+        <div class="glitch-wrapper">
+            <img src="https://i.ibb.co/Zb8F20J/image.jpg" alt="Adrian Valentin Osterman">
+        </div>
+
+        <div class="content">
+            <p>La red devora a sus hijos o los obliga a transformarse. Adrian Valentin Osterman, conocido en el ecosistema digital como Adrianovlogs, Rayito o el "Rey de los Chicodrinos", ha elegido la mutación. A sus 19 años, el fundador de la plataforma Fusiontube.tv ha decidido dar un portazo al algoritmo tradicional para sumergirse en la crudeza de la literatura de ficción y la música urbana.</p>
+
+            <p>Para entender esta metamorfosis, hay que escarbar en el cemento. Nacido en Morelos, México, el 19 de agosto de 2000, su biografía se fracturó en 2014 cuando el trabajo de su padre lo arrancó de su país natal para trasplantarlo en Huacho, Perú. Allí, lejos del glamour artificial de las redes, culminó la secundaria en una escuela mercedaria e ingresó a la Universidad Tecnológica del Perú (UTP) en Lima.</p>
+
+            <div class="pullquote">
+                "No hay pedestal para el influencer de cartón. Antes del ruido digital, fui obrero de construcción y mercadólogo. El barro mancha, pero también moldea."
+            </div>
+
+            <p>El freestyle y la actuación fueron sus primeras válvulas de escape, pero hoy su catarsis tiene un nuevo código fuente: <strong>ValmaReaper</strong>. Bajo este *alter ego*, Osterman desmiembra la pista con una propuesta musical naciente. Su primer manifiesto sonoro, <em>"Superhéroe"</em>, escupe una reflexión sobre la naturaleza humana y nuestra obsesión por la grandeza. <em>"La Noche es Joven"</em> es su inmersión en la adrenalina nocturna, mientras que <em>"Bonito Atardecer"</em> funciona como un réquiem melancólico a lo efímero.</p>
+
+            <h2>Tinta y Fantasmas: Norte Chico</h2>
+
+            <p>La transformación no se quedó en el sonido. La editorial Norte Chico acaba de soltar <strong>"El Heraldo de Valmareaper"</strong>, la incursión literaria de Adriano. Lejos de las autobiografías prefabricadas de youtubers, esta novela de ficción es un descenso a la culpa y la moralidad.</p>
+
+            <p>La premisa golpea duro: dos hermanos consiguen superpoderes a través de un amuleto críptico. La tragedia estalla cuando uno muere en batalla, solo para regresar como un fantasma anclado al mismo objeto. El hermano sobreviviente, abrumado por el remordimiento, debe enfrentar a los villanos de la ciudad mientras carga con el espectro de su propia sangre. En un giro que raya entre lo surreal y lo humano, el destino de ambos choca con la vida de un inocente perrito en peligro, forzando una decisión final entre la redención y el abismo.</p>
+
+            <p>En pleno 2019, la figura de Adrianovlogs se difumina para dejar paso a un creador que no teme explorar la oscuridad. La contracultura digital tiene un nuevo heraldo.</p>
+        </div>
+
+        <div class="data-box">
+            <h3>>> EXPEDIENTE / OST_2000</h3>
+            <ul>
+                <li><strong>IDENTIDAD:</strong> Adrian Valentin Osterman</li>
+                <li><strong>ORIGEN:</strong> Morelos, México (19.08.2000)</li>
+                <li><strong>PROGENITORES:</strong> Edwar Amado Gomez | Milagros Esther</li>
+                <li><strong>BASE OPERATIVA:</strong> Lima, Perú (Desde 2014)</li>
+                <li><strong>ALIAS REGISTRADOS:</strong> Adrianovlogs, Rayito, Rey de los Chicodrinos, ValmaReaper</li>
+                <li><strong>PROYECTOS 2019:</strong> Fusiontube.tv (CEO) / El Heraldo de Valmareaper (Libro) / Superhéroe (Single)</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        [ CONTRACULTURAL.PE ] // RESISTENCIA DIGITAL DESDE 2019 // NINGÚN DERECHO RESERVADO, CÓPIALO TODO.
+    </footer>
+
+</body>
+</html>
